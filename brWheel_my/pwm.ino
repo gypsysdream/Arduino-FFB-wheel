@@ -1,5 +1,5 @@
 // milos, completely rewritten - all possible configurations of PWM and DAC settings are handeled here
-
+//PWM+dir
 #include "Config.h"
 #include <digitalWriteFast.h>
 
@@ -163,12 +163,14 @@ void SetPWM (s32 torque)  { //torque between -MM_MAX_MOTOR and +MM_MAX_MOTOR
     if (!bitRead(pwmstate, 6)) { // if PWM+dir mode (pwmstate bit1=1, bit6=0)
       if (torque >= 0) {
         digitalWriteFast(DIR_PIN, HIGH);
+        PWM16B(LOW);
       } else {
         digitalWriteFast(DIR_PIN, LOW);
+        PWM16B(HIGH);
       }
       torque = map (abs(torque), 0, MM_MAX_MOTOR_TORQUE, MM_MIN_MOTOR_TORQUE, MM_MAX_MOTOR_TORQUE);
       PWM16A(torque);
-      PWM16B(0);
+      //PWM16B(0);
     } else { // if RCM mode (pwmstate bit1=1, bit6=1)
       if (torque > 0) {
         torque = map (torque, 0, MM_MAX_MOTOR_TORQUE, RCM_zer * (1.0 + minTorquePP), RCM_max);
