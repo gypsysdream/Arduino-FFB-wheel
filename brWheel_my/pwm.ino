@@ -166,11 +166,11 @@ void SetPWM (s32 torque)  { //torque between -MM_MAX_MOTOR and +MM_MAX_MOTOR
         PWM16B(LOW);
       } else {
         digitalWriteFast(DIR_PIN, LOW);
-        PWM16B(HIGH);
+        PWM16B(255);
       }
       torque = map (abs(torque), 0, MM_MAX_MOTOR_TORQUE, MM_MIN_MOTOR_TORQUE, MM_MAX_MOTOR_TORQUE);
       PWM16A(torque);
-      //PWM16B(0);
+      PWM16B(0);
     } else { // if RCM mode (pwmstate bit1=1, bit6=1)
       if (torque > 0) {
         torque = map (torque, 0, MM_MAX_MOTOR_TORQUE, RCM_zer * (1.0 + minTorquePP), RCM_max);
